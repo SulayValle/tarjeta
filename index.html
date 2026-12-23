@@ -29,6 +29,13 @@
   </head>
   <body>
     <header class="cabecera">
+      <button
+        type="button"
+        id="toggle-tema"
+        aria-label="Cambiar tema claro u oscuro"
+      >
+        Modo oscuro
+      </button>
       <img
         class="avatar"
         src="img/avatar.webp"
@@ -60,5 +67,38 @@
     <footer class="pie">
       <small>© 2026 Sulay Valle</small>
     </footer>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const btn = document.getElementById("toggle-tema");
+        if (!btn) return;
+
+        const saved = localStorage.getItem("tema-tarjeta");
+        if (saved) root.setAttribute("data-theme", saved);
+
+        const syncLabel = () => {
+          const isDark =
+            root.getAttribute("data-theme") === "dark" ||
+            (!root.getAttribute("data-theme") &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          btn.textContent = isDark ? "Modo claro" : "Modo oscuro";
+        };
+
+        syncLabel();
+
+        btn.addEventListener("click", () => {
+          const current = root.getAttribute("data-theme");
+          const isDarkNow =
+            current === "dark" ||
+            (!current &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          const next = isDarkNow ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("tema-tarjeta", next);
+          syncLabel();
+        });
+      })();
+    </script>
   </body>
 </html>

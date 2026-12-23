@@ -1,4 +1,4 @@
-/* Tokens base en tono azul pizarra con buen contraste para lectura */
+/* Tokens base en tono azul pizarra (modo oscuro por defecto) */
 :root {
   --bg: #0e1217;
   --surface: #162230;
@@ -6,22 +6,55 @@
   --muted: #b8cadb;
   --border: #2c4b68;
   --accent: #0f4c81;
+  --accent-hover: #1763a5;
   --accent-contrast: #ffffff;
+  --btn-bg: rgba(15, 76, 129, 0.22);
+  --btn-hover: rgba(15, 76, 129, 0.42);
   --radius: 18px;
   --max-w: 540px;
 }
 
-/* Ajuste de variables si el sistema está en modo claro */
+/* Modo claro automático si el usuario no ha forzado un tema */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --bg: #e9eff5;
     --surface: #ffffff;
     --text: #0e1217;
     --muted: #3b4d61;
     --border: #c5d4e3;
     --accent: #0f4c81;
+    --accent-hover: #0b3a63;
     --accent-contrast: #ffffff;
+    --btn-bg: #eef3f8;
+    --btn-hover: #dce6f0;
   }
+}
+
+/* Overrides explícitos al pulsar el botón */
+:root[data-theme="dark"] {
+  --bg: #0e1217;
+  --surface: #162230;
+  --text: #f3f7fb;
+  --muted: #b8cadb;
+  --border: #2c4b68;
+  --accent: #0f4c81;
+  --accent-hover: #1763a5;
+  --accent-contrast: #ffffff;
+  --btn-bg: rgba(15, 76, 129, 0.22);
+  --btn-hover: rgba(15, 76, 129, 0.42);
+}
+
+:root[data-theme="light"] {
+  --bg: #e9eff5;
+  --surface: #ffffff;
+  --text: #0e1217;
+  --muted: #3b4d61;
+  --border: #c5d4e3;
+  --accent: #0f4c81;
+  --accent-hover: #0b3a63;
+  --accent-contrast: #ffffff;
+  --btn-bg: #eef3f8;
+  --btn-hover: #dce6f0;
 }
 
 /* Modelo de caja uniforme para evitar desbordes */
@@ -43,6 +76,7 @@ body {
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Cajas semánticas unidas con borde azul sutil */
@@ -52,17 +86,47 @@ body > footer {
   width: 100%;
   max-width: var(--max-w);
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border);
   padding-inline: 24px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 /* Encabezado de identidad y retrato */
 .cabecera {
+  position: relative;
   text-align: center;
   padding-top: 32px;
   padding-bottom: 16px;
   border-bottom: 0;
   border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Botón de alternancia claro / oscuro */
+#toggle-tema {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--btn-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+#toggle-tema:hover {
+  background: var(--btn-hover);
+  border-color: #6cb4ee;
+}
+
+#toggle-tema:focus-visible {
+  outline: 3px solid #6cb4ee;
+  outline-offset: 2px;
 }
 
 .avatar {
@@ -79,6 +143,7 @@ body > footer {
   margin: 0;
   font-size: clamp(1.5rem, 4vw, 2rem);
   line-height: 1.2;
+  color: var(--text);
 }
 
 .rol {
@@ -117,7 +182,7 @@ body > footer {
   padding: 10px 16px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: rgba(15, 76, 129, 0.16);
+  background: var(--btn-bg);
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -145,8 +210,21 @@ body > footer {
   color: var(--muted);
 }
 
+/* Compatibilidad por si reutilizas estas clases en 404.html */
+.tarjeta,
+.card-404 {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
 /* Respeta la preferencia de reducir movimiento */
 @media (prefers-reduced-motion: reduce) {
+  body,
+  body > header,
+  body > main,
+  body > footer,
+  #toggle-tema,
   .enlaces a {
     transition: none;
   }
