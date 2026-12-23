@@ -1,0 +1,153 @@
+/* Tokens base en tono azul pizarra con buen contraste para lectura */
+:root {
+  --bg: #0e1217;
+  --surface: #162230;
+  --text: #f3f7fb;
+  --muted: #b8cadb;
+  --border: #2c4b68;
+  --accent: #0f4c81;
+  --accent-contrast: #ffffff;
+  --radius: 18px;
+  --max-w: 540px;
+}
+
+/* Ajuste de variables si el sistema está en modo claro */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #e9eff5;
+    --surface: #ffffff;
+    --text: #0e1217;
+    --muted: #3b4d61;
+    --border: #c5d4e3;
+    --accent: #0f4c81;
+    --accent-contrast: #ffffff;
+  }
+}
+
+/* Modelo de caja uniforme para evitar desbordes */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Centrado de la tarjeta en pantalla sin scroll lateral */
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Cajas semánticas unidas con borde azul sutil */
+body > header,
+body > main,
+body > footer {
+  width: 100%;
+  max-width: var(--max-w);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding-inline: 24px;
+}
+
+/* Encabezado de identidad y retrato */
+.cabecera {
+  text-align: center;
+  padding-top: 32px;
+  padding-bottom: 16px;
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.avatar {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 3px solid #6cb4ee;
+}
+
+.nombre {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.2;
+}
+
+.rol {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Bio y botones de enlaces con área táctil cómoda */
+.contenido {
+  padding-top: 8px;
+  padding-bottom: 24px;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.bio {
+  margin: 0 0 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.enlaces ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.enlaces a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 76, 129, 0.16);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.enlaces a:hover {
+  background: var(--accent);
+  border-color: #6cb4ee;
+  color: var(--accent-contrast);
+}
+
+/* Foco visible para teclado */
+.enlaces a:focus-visible {
+  outline: 3px solid #6cb4ee;
+  outline-offset: 3px;
+}
+
+/* Pie de página de la tarjeta */
+.pie {
+  text-align: center;
+  padding-block: 14px;
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  color: var(--muted);
+}
+
+/* Respeta la preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .enlaces a {
+    transition: none;
+  }
+}
